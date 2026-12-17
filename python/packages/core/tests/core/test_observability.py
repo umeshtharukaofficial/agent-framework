@@ -1942,6 +1942,15 @@ def test_parse_headers_invalid_format():
     assert headers == {"key1": "value1", "key2": "value2"}
 
 
+def test_parse_headers_percent_decodes_values():
+    """Percent-encoded values decode once, literal + is kept."""
+    from agent_framework.observability import _parse_headers
+
+    headers = _parse_headers("Authorization=Basic%20dXNlcjpwdw==,X-Tag=a%2Cb%3Dc+z%2520")
+    assert headers["Authorization"] == "Basic dXNlcjpwdw=="
+    assert headers["X-Tag"] == "a,b=c+z%20"
+
+
 # region Test OtelAttr enum
 
 
