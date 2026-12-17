@@ -21,6 +21,7 @@ import importlib
 import json
 import logging
 import os
+from urllib.parse import unquote
 import re
 import sys
 import weakref
@@ -438,7 +439,7 @@ def _parse_headers(header_str: str) -> dict[str, str]:
     for pair in header_str.split(","):
         if "=" in pair:
             key, value = pair.split("=", 1)
-            headers[key.strip()] = value.strip()
+            headers[key.strip()] = unquote(value.strip())
     return headers
 
 
